@@ -1,0 +1,23 @@
+name: innotech
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Innotech.Web/Dockerfile
+    ports:
+      - 5000:8080
+      - 5001:8081
+    environment:
+      - ConnectionStrings__Database=Host=postgres;Database=innotech;Username=postgres;Password=postgres
+    depends_on:
+      - postgres
+  postgres:
+    image: postgres:17.2
+    environment:
+      POSTGRES_DB: innotech
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./.containers/postgres_data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
